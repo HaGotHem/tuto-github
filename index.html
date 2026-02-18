@@ -14,19 +14,219 @@
       alt="Google Logo"
     />
     <button>Click me</button>
-  <div style="margin-top: 2rem;">
+    <div style="margin-top: 2rem">
       <h2>Bienvenue!</h2>
-      <p>Ceci est une section générée aléatoirement pour illustrer la créativité du code.</p>
+      <p>
+        Ceci est une section générée aléatoirement pour illustrer la créativité
+        du code.
+      </p>
       <ul>
         <li>✨ Élément numéro un</li>
         <li>🚀 Élément numéro deux</li>
         <li>🎉 Élément numéro trois</li>
       </ul>
-      <form onsubmit="alert('Merci pour votre envoi!'); return false;">
+      <form
+        onsubmit="
+          alert('Merci pour votre envoi!');
+          return false;
+        "
+      >
         <label for="name">Votre nom&nbsp;:</label>
         <input type="text" id="name" name="name" required />
         <button type="submit">Envoyer</button>
       </form>
-  </div>
+    </div>
+    <!-- INSERT_YOUR_CODE -->
+    <section
+      style="
+        margin-top: 2rem;
+        padding: 1rem;
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        background: #fcfcfc;
+      "
+    >
+      <h2>Section surprise 🎲</h2>
+      <p>Voici un compteur simple qui augmente à chaque clic :</p>
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          margin-bottom: 1rem;
+        "
+      >
+        <span id="counter-value" style="font-size: 2rem">0</span>
+        <button
+          onclick="
+            document.getElementById('counter-value').innerText =
+              parseInt(document.getElementById('counter-value').innerText) + 1
+          "
+        >
+          +1
+        </button>
+        <button
+          onclick="document.getElementById('counter-value').innerText = 0"
+        >
+          Réinitialiser
+        </button>
+      </div>
+      <hr />
+      <blockquote
+        style="
+          font-style: italic;
+          color: #666;
+          border-left: 4px solid #90caf9;
+          margin: 1em 0;
+          padding-left: 1em;
+        "
+      >
+        "Le hasard ne favorise que les esprits préparés." — Louis Pasteur
+      </blockquote>
+    </section>
+    <!-- INSERT_YOUR_CODE -->
+    <section
+      style="
+        margin-top: 2rem;
+        padding: 1rem;
+        border: 1px solid #bdbdbd;
+        border-radius: 10px;
+        background: #f4f6fa;
+        max-width: 350px;
+      "
+    >
+      <h2>Morpion (Tic-Tac-Toe)</h2>
+      <div
+        id="morpion-board"
+        style="
+          display: grid;
+          grid-template-columns: repeat(3, 60px);
+          grid-gap: 6px;
+          justify-content: center;
+          margin-bottom: 1rem;
+        "
+      >
+        <button
+          class="morpion-cell"
+          data-index="0"
+          style="width: 60px; height: 60px; font-size: 2rem"
+        ></button>
+        <button
+          class="morpion-cell"
+          data-index="1"
+          style="width: 60px; height: 60px; font-size: 2rem"
+        ></button>
+        <button
+          class="morpion-cell"
+          data-index="2"
+          style="width: 60px; height: 60px; font-size: 2rem"
+        ></button>
+        <button
+          class="morpion-cell"
+          data-index="3"
+          style="width: 60px; height: 60px; font-size: 2rem"
+        ></button>
+        <button
+          class="morpion-cell"
+          data-index="4"
+          style="width: 60px; height: 60px; font-size: 2rem"
+        ></button>
+        <button
+          class="morpion-cell"
+          data-index="5"
+          style="width: 60px; height: 60px; font-size: 2rem"
+        ></button>
+        <button
+          class="morpion-cell"
+          data-index="6"
+          style="width: 60px; height: 60px; font-size: 2rem"
+        ></button>
+        <button
+          class="morpion-cell"
+          data-index="7"
+          style="width: 60px; height: 60px; font-size: 2rem"
+        ></button>
+        <button
+          class="morpion-cell"
+          data-index="8"
+          style="width: 60px; height: 60px; font-size: 2rem"
+        ></button>
+      </div>
+      <div
+        id="morpion-status"
+        style="text-align: center; font-weight: bold; margin-bottom: 0.5rem"
+      >
+        Au tour de X
+      </div>
+      <div style="text-align: center">
+        <button
+          onclick="resetMorpion()"
+          style="
+            padding: 0.4rem 1.2rem;
+            border-radius: 6px;
+            border: 1px solid #90caf9;
+            background: #e3f2fd;
+          "
+        >
+          Recommencer
+        </button>
+      </div>
+      <script>
+        (function () {
+          const cells = document.querySelectorAll(".morpion-cell");
+          const statusDiv = document.getElementById("morpion-status");
+          let board = Array(9).fill("");
+          let xIsNext = true;
+          let gameOver = false;
+
+          function checkWinner(b) {
+            const wins = [
+              [0, 1, 2],
+              [3, 4, 5],
+              [6, 7, 8],
+              [0, 3, 6],
+              [1, 4, 7],
+              [2, 5, 8],
+              [0, 4, 8],
+              [2, 4, 6],
+            ];
+            for (let combo of wins) {
+              const [a, bIdx, c] = combo;
+              if (b[a] && b[a] === b[bIdx] && b[a] === b[c]) return b[a];
+            }
+            return b.every((cell) => cell) ? "draw" : null;
+          }
+
+          function handleClick(e) {
+            const idx = parseInt(e.target.getAttribute("data-index"));
+            if (board[idx] || gameOver) return;
+            board[idx] = xIsNext ? "X" : "O";
+            e.target.textContent = board[idx];
+            const winner = checkWinner(board);
+            if (winner) {
+              gameOver = true;
+              if (winner === "draw") {
+                statusDiv.textContent = "Match nul !";
+              } else {
+                statusDiv.textContent = `Le gagnant est : ${winner}`;
+              }
+            } else {
+              xIsNext = !xIsNext;
+              statusDiv.textContent = `Au tour de ${xIsNext ? "X" : "O"}`;
+            }
+          }
+
+          window.resetMorpion = function () {
+            board = Array(9).fill("");
+            gameOver = false;
+            xIsNext = true;
+            statusDiv.textContent = "Au tour de X";
+            cells.forEach((cell) => (cell.textContent = ""));
+          };
+
+          cells.forEach((cell) => cell.addEventListener("click", handleClick));
+        })();
+      </script>
+    </section>
   </body>
 </html>
